@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Магазин NFT</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    margin: 0;
+    padding: 0;
+  }
+  h1 {
+    text-align: center;
+    margin-top: 20px;
+  }
+  #nft-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 10px;
+  }
+  .nft-card {
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background: white;
+    margin: 10px;
+    width: 200px;
+    text-align: center;
+    padding: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  .nft-card img {
+    max-width: 100%;
+    border-radius: 10px;
+  }
+  .btn {
+    padding: 8px 12px;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 5px;
+    width: 90%;
+  }
+  .btn:hover {
+    background: #45a049;
+  }
+</style>
+</head>
+<body>
+
+<h1>🛒 Магазин NFT</h1>
+<div id="nft-container"></div>
+
+<script>
+const tg = window.Telegram.WebApp;
+
+// Список NFT
+const nft_list = [
+    {id:1,name:"CryptoPunk #123",price:900,image:"https://i.ibb.co/5KhtZ8w/punk.png"},
+    {id:2,name:"Bored Ape #77",price:1500,image:"https://i.ibb.co/ZKLByDq/ape.png"},
+    {id:3,name:"Cool Cat #15",price:600,image:"https://i.ibb.co/B3DwQf1/coolcat.png"},
+    {id:4,name:"Azuki #77",price:1200,image:"https://i.ibb.co/hZg7vQX/azuki.png"},
+    {id:5,name:"Doodles #99",price:650,image:"https://i.ibb.co/J35fjZ9/doodle.png"}
+];
+
+const container = document.getElementById("nft-container");
+
+// Создаем карточки NFT
+nft_list.forEach(nft => {
+    const card = document.createElement("div");
+    card.className = "nft-card";
+    card.innerHTML = `
+        <h3>${nft.name}</h3>
+        <img src="${nft.image}" />
+        <p>🔥 Цена: ${nft.price} USDT</p>
+        <button class="btn" onclick="buyNFT(${nft.id})">Купить</button>
+    `;
+    container.appendChild(card);
+});
+
+// Функция покупки
+function buyNFT(id){
+    const nft = nft_list.find(n=>n.id===id);
+    if(!nft) return;
+
+    // Отправляем данные боту через Web App
+    tg.sendData(JSON.stringify({action:"buy", nft_id:id}));
+
+    // Предупреждение пользователю
+    alert(`Вы выбрали ${nft.name}!\nАдмин получит уведомление.`);
+}
+</script>
+</body>
+</html>
+
